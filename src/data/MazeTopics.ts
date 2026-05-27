@@ -1,0 +1,17 @@
+export const mazeTopics = [
+  { topic: "Arquitectura vs Organización", emoji: "🏗️" },
+  { topic: "CPU", emoji: "🧠" },
+  { topic: "ALU", emoji: "🔢" },
+  { topic: "Registros", emoji: "📦" },
+  { topic: "Caché", emoji: "💾" },
+  { topic: "MMU", emoji: "📋" },
+  { topic: "TLB", emoji: "⚡" },
+  { topic: "Paginación", emoji: "📄" },
+  { topic: "Buses", emoji: "🚌" },
+  { topic: "Von Neumann", emoji: "🧮" },
+  { topic: "Pipeline", emoji: "📡" },
+  { topic: "RISC vs CISC", emoji: "⚖️" },
+  { topic: "Ley de Moore", emoji: "📈" },
+  { topic: "Flynn", emoji: "📊" },
+  { topic: "Modo Protegido", emoji: "🛡️" },
+];
