@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframes del cuestionario instantáneo (H1)</title>
+<style>
+:root{
+  --bg:#F8FAFC; --surf:#FFFFFF; --bd:#CBD5E1; --bd-ui:#64748B;
+  --tx:#0F172A; --tx2:#475569; --pri:#1D4ED8;
+  --ok:#15803D; --okbg:#DCFCE7; --okt:#14532D;
+  --no:#B91C1C; --nobg:#FEE2E2; --not:#7F1D1D;
+  --sheet:#E2E8F0;
+}
+*{box-sizing:border-box;font-style:normal}
+body{margin:0;background:var(--sheet);color:var(--tx);font:16px/1.5 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.intro{max-width:1240px;margin:0 auto;padding:28px 24px 0}
+.intro h1{font-size:1.5rem;margin:0 0 6px}
+.intro p{margin:0;color:var(--tx2);max-width:70ch}
+.sheet{max-width:1240px;margin:0 auto;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px}
+.frame h2{font-size:1rem;margin:0 0 2px}
+.frame .refs{font-size:.875rem;font-weight:500;color:var(--tx2);margin:0 0 10px}
+.screen{background:var(--bg);border:2px solid var(--tx);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:540px}
+.note{font-size:.875rem;color:var(--tx2);margin:10px 0 0}
+.note b{color:var(--tx);font-weight:600}
+h3{font-size:1.5rem;line-height:1.25;margin:0}
+.sub{font-size:.875rem;font-weight:500;color:var(--tx2)}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.q{font-size:1.125rem;font-weight:600;line-height:1.5;margin:0 0 4px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grow{flex:1}
+.btn{font:inherit;font-weight:600;border-radius:12px;border:2px solid var(--pri);padding:10px 16px;background:var(--pri);color:#fff;text-align:center;min-height:44px}
+.btn.sec{background:var(--surf);color:var(--pri)}
+.btn.off{background:#E2E8F0;border-color:var(--bd-ui);color:var(--tx2)}
+.btn.full{width:100%}
+.tabs{display:flex;gap:8px}
+.tab{flex:1;padding:8px 12px;border:2px solid var(--bd-ui);border-radius:12px;text-align:center;font-weight:500;background:var(--surf)}
+.tab.on{border-color:var(--pri);color:var(--pri);font-weight:600}
+.drop{border:2px dashed var(--bd-ui);border-radius:16px;padding:22px 12px;text-align:center;color:var(--tx2);background:var(--surf)}
+.area{border:2px solid var(--bd-ui);border-radius:12px;background:var(--surf);padding:10px 12px;min-height:84px;color:var(--tx2);font-size:.875rem}
+.alert{border:2px solid var(--no);background:var(--nobg);color:var(--not);border-radius:12px;padding:10px 12px;font-size:.875rem}
+.alert b{display:block;margin-bottom:2px}
+.chip{font-size:.875rem;font-weight:500;border:1px solid var(--bd-ui);border-radius:8px;padding:2px 8px;background:var(--surf)}
+.item{display:flex;gap:10px;align-items:center;border:1px solid var(--bd);border-radius:12px;background:var(--surf);padding:8px 12px;font-size:.875rem}
+.item .n{font-weight:600;min-width:22px;color:var(--tx2)}
+.check{display:flex;gap:10px;align-items:center;font-weight:500}
+.box{width:20px;height:20px;border:2px solid var(--bd-ui);border-radius:6px;background:var(--surf);flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.box.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.radio{border-radius:50%}
+.bar{height:8px;border-radius:8px;background:var(--bd);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--pri)}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid var(--bd-ui);border-radius:12px;background:var(--surf);padding:10px 12px}
+.ltr{width:28px;height:28px;border:2px solid var(--bd-ui);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.875rem;flex:none}
+.opt .t{flex:1}
+.tag{font-size:.875rem;font-weight:600;white-space:nowrap}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--okt)}
+.opt.ok .ltr{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.no{background:var(--nobg);border-color:var(--no);color:var(--not)}
+.opt.no .ltr{border-color:var(--no);background:var(--no);color:#fff}
+.opt.dis{color:var(--tx2)}
+.verdict{border-radius:12px;padding:10px 12px;font-weight:600;border:2px solid var(--no);background:var(--nobg);color:var(--not)}
+.just{border-left:4px solid var(--pri);padding:4px 12px;background:var(--surf);border-radius:8px}
+.just b{display:block;font-size:.875rem}
+.dim{position:relative}
+.modal{margin:auto 0;background:var(--surf);border:2px solid var(--tx);border-radius:16px;padding:18px}
+.scrim{background:var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;opacity:.9}
+.score{font-size:2rem;font-weight:700;line-height:1.2}
+.focus{outline:2px solid var(--pri);outline-offset:2px}
+.hist{display:grid;grid-template-columns:1fr auto auto;gap:6px 12px;font-size:.875rem;align-items:center}
+.hist .h{font-weight:600;color:var(--tx2)}
+.hist hr{grid-column:1/-1;border:0;border-top:1px solid var(--bd);margin:0}
+@media (max-width:420px){.sheet{padding:16px}.screen{padding:14px}}
+</style>
+</head>
+<body>
+<header class="intro">
+  <h1>Wireframes del cuestionario instantáneo (hito H1)</h1>
+  <p>Estructura de cada pantalla con la paleta y las formas de la guía de estilo. Los textos son de ejemplo. Cada pantalla indica los requisitos que cubre; los colores de corrección siguen RF-038.</p>
+</header>
+
+<main class="sheet">
+
+<!-- 1. Importar -->
+<section class="frame">
+  <h2>1. Importar preguntas</h2>
+  <p class="refs">RF-001, RF-002, RF-003, RF-005</p>
+  <div class="screen">
+    <h3>Estudiar con un JSON</h3>
+    <p class="sub" style="margin:0">Tamaño máximo: 10 MiB</p>
+    <div class="tabs"><div class="tab on">Subir archivo</div><div class="tab">Pegar texto</div></div>
+    <div class="drop">Arrastra un archivo .json aquí<br><br><span class="btn sec" style="display:inline-block">Elegir archivo</span></div>
+    <div class="alert"><b>2 errores. No se cargó ninguna pregunta.</b>Pregunta 3, enunciado: está vacío.<br>Pregunta 7, opciones: se necesitan al menos 2.</div>
+    <div class="btn off full" style="margin-top:auto">Cargar preguntas</div>
+  </div>
+  <p class="note"><b>Estado mostrado:</b> el panel de errores aparece solo tras un intento fallido (todo o nada). La pestaña «Pegar texto» reemplaza la zona de archivo por un área de texto.</p>
+</section>
+
+<!-- 2. Vista previa -->
+<section class="frame">
+  <h2>2. Vista previa</h2>
+  <p class="refs">RF-015, RF-027, RF-030, RF-031</p>
+  <div class="screen">
+    <h3>24 preguntas cargadas</h3>
+    <div class="row"><span class="chip">18 de una respuesta</span><span class="chip">6 de varias</span></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:10px">
+      <label class="check"><span class="box on">✓</span>Orden aleatorio de preguntas (máximo 50)</label>
+      <label class="check"><span class="box"></span>Mezclar las opciones</label>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div class="item"><span class="n">1</span><span class="grow">¿Cuáles son buses del sistema?</span><span class="chip">Varias</span></div>
+      <div class="item"><span class="n">2</span><span class="grow">¿Qué registro guarda la siguiente instrucción?</span><span class="chip">Una</span></div>
+      <div class="item"><span class="n">3</span><span class="grow">Diferencia entre RISC y CISC</span><span class="chip">Una</span></div>
+      <div class="sub" style="text-align:center">Se muestran 3 de 24</div>
+    </div>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+      <div class="btn full">Estudiar ahora</div>
+      <div class="btn sec full">Cambiar archivo</div>
+    </div>
+  </div>
+  <p class="note"><b>Acción principal:</b> «Estudiar ahora», sin pasos de gestión (RF-027). La lista es de solo lectura en H1; editar preguntas llega en H2.</p>
+</section>
+
+<!-- 3. Sesión sin confirmar -->
+<section class="frame">
+  <h2>3. Pregunta sin confirmar</h2>
+  <p class="refs">RF-032, RF-033, RF-034, RF-035, RF-039</p>
+  <div class="screen">
+    <div class="row between"><span class="sub">3 de 20</span><span class="btn sec" style="padding:4px 14px;min-height:36px">Salir</span></div>
+    <div class="bar"><span style="width:15%"></span></div>
+    <div class="card">
+      <span class="sub">Selecciona todas las correctas</span>
+      <p class="q">¿Cuáles de los siguientes son buses del sistema?</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="opt focus"><span class="box on">✓</span><span class="ltr">A</span><span class="t">Bus de datos</span></div>
+      <div class="opt"><span class="box"></span><span class="ltr">B</span><span class="t">Bus de pila</span></div>
+      <div class="opt"><span class="box"></span><span class="ltr">C</span><span class="t">Bus de direcciones</span></div>
+      <div class="opt"><span class="box"></span><span class="ltr">D</span><span class="t">Bus de caché</span></div>
+    </div>
+    <div class="btn full" style="margin-top:auto">Confirmar</div>
+  </div>
+  <p class="note"><b>Estados:</b> sin selección, «Confirmar» se ve deshabilitado (como el botón de la pantalla 1). La justificación no existe aún en la página. En una pregunta de una respuesta, el control es circular.</p>
+</section>
+
+<!-- 4. Corregida -->
+<section class="frame">
+  <h2>4. Pregunta corregida</h2>
+  <p class="refs">RF-036, RF-037, RF-038, RF-039, RF-040, RF-041, RNF-012</p>
+  <div class="screen">
+    <div class="row between"><span class="sub">3 de 20</span><span class="btn sec" style="padding:4px 14px;min-height:36px">Salir</span></div>
+    <div class="bar"><span style="width:15%"></span></div>
+    <div class="verdict">Incorrecta. Obtuviste 0,5 de 1 punto</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="opt ok"><span class="ltr">A</span><span class="t">Bus de datos</span><span class="tag">✓ Correcta</span></div>
+      <div class="opt no"><span class="ltr">B</span><span class="t">Bus de pila</span><span class="tag">✕ Incorrecta</span></div>
+      <div class="opt ok"><span class="ltr">C</span><span class="t">Bus de direcciones</span><span class="tag">✓ Correcta</span></div>
+      <div class="opt dis"><span class="ltr">D</span><span class="t">Bus de caché</span></div>
+    </div>
+    <div class="just"><b>Justificación</b>El bus de datos transporta la información y el de direcciones indica la posición de memoria. El bus de pila no existe como bus del sistema.</div>
+    <div class="btn full" style="margin-top:auto">Siguiente</div>
+  </div>
+  <p class="note"><b>Regla de colores:</b> si la respuesta fuera correcta, solo se pintarían de verde las opciones elegidas. Los controles quedan bloqueados. En la última pregunta el botón dice «Finalizar».</p>
+</section>
+
+<!-- 5. Salir -->
+<section class="frame">
+  <h2>5. Confirmar salida</h2>
+  <p class="refs">RF-043</p>
+  <div class="screen">
+    <div class="scrim">
+      <div class="row between"><span class="sub">3 de 20</span><span class="sub">Salir</span></div>
+      <div class="card" style="min-height:120px"><p class="q">¿Cuáles de los siguientes son buses…</p></div>
+    </div>
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 style="font-size:1.25rem">¿Salir del cuestionario?</h3>
+      <p style="margin:8px 0 16px;color:var(--tx2)">Si sales ahora, no se guardará el resultado de esta sesión.</p>
+      <div class="row"><div class="btn sec grow focus">Seguir estudiando</div><div class="btn grow" style="background:var(--no);border-color:var(--no)">Salir sin guardar</div></div>
+    </div>
+  </div>
+  <p class="note"><b>Foco:</b> el foco inicial va en la opción segura («Seguir estudiando»). Al cancelar, el foco vuelve al botón «Salir».</p>
+</section>
+
+<!-- 6. Resumen -->
+<section class="frame">
+  <h2>6. Resumen de la sesión</h2>
+  <p class="refs">RF-042, RF-044, RF-045</p>
+  <div class="screen">
+    <h3>Sesión terminada</h3>
+    <div class="card">
+      <div class="score">17,5 de 20</div>
+      <span class="sub">87,5 % de aciertos. Resultado guardado.</span>
+      <div class="bar" style="margin-top:10px"><span style="width:87.5%"></span></div>
+    </div>
+    <div>
+      <p class="q" style="font-size:1rem">Preguntas para repasar (3)</p>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="item"><span class="n">3</span><span class="grow">¿Cuáles son buses del sistema?</span><span class="chip">0,5</span></div>
+        <div class="item"><span class="n">9</span><span class="grow">Función de la unidad de control</span><span class="chip">0</span></div>
+        <div class="item"><span class="n">14</span><span class="grow">Modos de direccionamiento</span><span class="chip">0</span></div>
+      </div>
+    </div>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+      <div class="btn full">Repetir cuestionario</div>
+      <div class="btn sec full">Ver historial</div>
+    </div>
+  </div>
+  <p class="note"><b>Sin contenido guardado:</b> en modo instantáneo la lista de repaso vive solo durante la sesión; en el historial se guarda únicamente el puntaje por posición.</p>
+</section>
+
+<!-- 7. Historial -->
+<section class="frame">
+  <h2>7. Historial</h2>
+  <p class="refs">RF-044, RF-047</p>
+  <div class="screen">
+    <h3>Historial de resultados</h3>
+    <div class="card">
+      <div class="hist">
+        <span class="h">Sesión</span><span class="h">Puntaje</span><span class="h">Fecha</span>
+        <hr>
+        <span>Repaso unidad 1</span><span>17,5 / 20</span><span>2 dic</span>
+        <hr>
+        <span>Instantáneo</span><span>8 / 10</span><span>30 nov</span>
+        <hr>
+        <span>Buses y memoria</span><span>11 / 15</span><span>28 nov</span>
+      </div>
+    </div>
+    <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px">
+      <span class="sub">Puntaje por sesión</span>
+      <div class="row" style="align-items:flex-end;height:110px;gap:14px">
+        <div class="grow" style="height:55%;background:var(--pri);border-radius:8px 8px 0 0"></div>
+        <div class="grow" style="height:73%;background:var(--pri);border-radius:8px 8px 0 0"></div>
+        <div class="grow" style="height:80%;background:var(--pri);border-radius:8px 8px 0 0"></div>
+        <div class="grow" style="height:87%;background:var(--pri);border-radius:8px 8px 0 0"></div>
+      </div>
+    </div>
+    <div class="btn sec full">Volver al inicio</div>
+  </div>
+  <p class="note"><b>Alcance en H1:</b> lista por fecha, de la más reciente a la más antigua. El gráfico de evolución es H2 (RF-049); aquí solo reserva su lugar.</p>
+</section>
+
+</main>
+</body>
+</html>

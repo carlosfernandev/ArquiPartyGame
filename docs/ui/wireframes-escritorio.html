@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframes de escritorio: barra lateral y lienzo</title>
+<style>
+:root{
+  --bg:#F8FAFC; --side:#EEF2F7; --surf:#FFFFFF; --bd:#CBD5E1; --bd-ui:#64748B;
+  --tx:#0F172A; --tx2:#475569; --pri:#1D4ED8;
+  --ok:#15803D; --okbg:#DCFCE7; --okt:#14532D;
+  --no:#B91C1C; --nobg:#FEE2E2; --not:#7F1D1D; --sheet:#E2E8F0;
+}
+*{box-sizing:border-box;font-style:normal}
+body{margin:0;background:var(--sheet);color:var(--tx);font:16px/1.5 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.page{max-width:1320px;margin:0 auto;padding:28px 24px 48px}
+h1{font-size:1.5rem;margin:0 0 6px}
+.lead{margin:0 0 20px;color:var(--tx2);max-width:78ch}
+.rules{background:var(--surf);border:1px solid var(--bd);border-radius:16px;padding:14px 18px;margin-bottom:32px;font-size:.875rem;color:var(--tx2)}
+.rules b{color:var(--tx)}
+.rules ul{margin:6px 0 0;padding-left:18px}
+.frame{margin-bottom:40px}
+.frame h2{font-size:1rem;margin:0 0 2px}
+.refs{font-size:.875rem;font-weight:500;color:var(--tx2);margin:0 0 10px}
+.wrap{overflow-x:auto;padding-bottom:4px}
+.note{font-size:.875rem;color:var(--tx2);margin:10px 0 0;max-width:100ch}
+.note b{color:var(--tx);font-weight:600}
+/* estructura de escritorio */
+.desk{display:grid;grid-template-columns:280px 1fr;height:660px;min-width:1000px;border:2px solid var(--tx);border-radius:16px;overflow:hidden;background:var(--bg)}
+.desk.one{grid-template-columns:1fr}
+.side{background:var(--side);border-right:1px solid var(--bd);padding:16px 12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.canvas{padding:20px 36px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.brand{font-weight:700;font-size:1.125rem;padding:0 6px}
+.srch{border:2px solid var(--bd-ui);border-radius:12px;background:var(--surf);padding:7px 12px;color:var(--tx2);font-size:.875rem}
+.seg{display:flex;border:2px solid var(--bd-ui);border-radius:12px;overflow:hidden;font-size:.875rem;font-weight:500;background:var(--surf)}
+.seg span{flex:1;text-align:center;padding:3px 6px}
+.seg .on{background:var(--pri);color:#fff;font-weight:600}
+.grp{font-size:.875rem;font-weight:600;color:var(--tx2);padding:4px 8px 0}
+.bk{border:2px solid transparent;border-radius:12px;padding:6px 10px;display:flex;flex-direction:column}
+.bk b{font-weight:600;font-size:.9375rem}
+.bk small{font-size:.875rem;color:var(--tx2)}
+.bk.sel{background:var(--surf);border-color:var(--pri)}
+.foot{margin-top:auto;border-top:1px solid var(--bd);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.nav{padding:6px 10px;border-radius:12px;font-weight:500;border:2px solid transparent}
+.nav.sel{background:var(--surf);border-color:var(--pri);font-weight:600}
+.crumb{font-size:.875rem;font-weight:500;color:var(--tx2);display:flex;justify-content:space-between;align-items:center}
+h3{font-size:1.5rem;line-height:1.25;margin:0}
+.sub{font-size:.875rem;font-weight:500;color:var(--tx2)}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.grow{flex:1}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.btn{font:inherit;font-weight:600;border-radius:12px;border:2px solid var(--pri);padding:9px 16px;background:var(--pri);color:#fff;text-align:center;min-height:42px;white-space:nowrap}
+.btn.sec{background:var(--surf);color:var(--pri)}
+.btn.full{width:100%}
+.chip{font-size:.875rem;font-weight:500;border:1px solid var(--bd-ui);border-radius:8px;padding:2px 8px;background:var(--surf)}
+.chip.on{border-color:var(--pri);color:var(--pri);font-weight:600}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--bd)}
+.tab{padding:6px 14px;font-weight:500;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.on{border-bottom-color:var(--pri);color:var(--pri);font-weight:600}
+.area{border:2px solid var(--bd-ui);border-radius:12px;background:var(--surf);padding:10px 12px}
+pre{margin:0;font:.8125rem/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0}
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;flex:1;min-height:0}
+.item{display:flex;gap:10px;align-items:center;border:1px solid var(--bd);border-radius:12px;background:var(--surf);padding:7px 12px;font-size:.875rem}
+.item .n{font-weight:600;min-width:22px;color:var(--tx2)}
+.ok-t{color:var(--ok);font-weight:600}
+.box{width:20px;height:20px;border:2px solid var(--bd-ui);border-radius:6px;background:var(--surf);flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.box.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;font-size:.9375rem}
+table.t{width:100%;border-collapse:collapse;font-size:.875rem;background:var(--surf);border:1px solid var(--bd)}
+.t th{text-align:left;font-weight:600;color:var(--tx2);padding:7px 12px;border-bottom:1px solid var(--bd)}
+.t td{padding:7px 12px;border-bottom:1px solid var(--bd)}
+.t tr.edit td{background:var(--bg);padding:12px}
+.bar{height:8px;border-radius:8px;background:var(--bd);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--pri)}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid var(--bd-ui);border-radius:12px;background:var(--surf);padding:10px 12px}
+.ltr{width:28px;height:28px;border:2px solid var(--bd-ui);border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.875rem;flex:none}
+.opt .t{flex:1}
+.tag{font-size:.875rem;font-weight:600;white-space:nowrap}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--okt)}
+.opt.ok .ltr{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--nobg);border-color:var(--no);color:var(--not)}
+.opt.no .ltr{background:var(--no);border-color:var(--no);color:#fff}
+.opt.dis{color:var(--tx2)}
+.verdict{border:2px solid var(--no);background:var(--nobg);color:var(--not);border-radius:12px;padding:8px 12px;font-weight:600}
+.just{border-left:4px solid var(--pri);padding:8px 14px;background:var(--surf);border-radius:8px}
+.just b{display:block;font-size:.875rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 28px;border-bottom:1px solid var(--bd);background:var(--surf)}
+.col{display:flex;flex-direction:column;gap:10px}
+.vbars{display:flex;align-items:flex-end;gap:14px;height:150px}
+.vbars div{flex:1;background:var(--pri);border-radius:8px 8px 0 0}
+.hrow{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;font-size:.875rem}
+.kbd{border:1px solid var(--bd-ui);border-radius:6px;padding:0 6px;font-weight:600;background:var(--surf)}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Wireframes de escritorio: barra lateral y lienzo</h1>
+<p class="lead">Propuesta para pantallas anchas (1024 px o más). Los bancos viven en una barra lateral ordenada por fecha; el lienzo muestra lo que se abre en ella. Mismos colores y formas que la guía de estilo. Los textos son de ejemplo.</p>
+
+<div class="rules">
+  <b>Reglas de la estructura</b>
+  <ul>
+    <li>Barra lateral de 280 px, colapsable. Orden por última modificación (alternable a fecha de creación), agrupada en «Hoy», «Esta semana» y «Anteriores». La materia aparece como dato secundario de cada banco.</li>
+    <li>El lienzo muestra una sola cosa a la vez: inicio, un banco, una sesión o el historial. Ancho de lectura máximo de 880 px centrado en pantallas muy anchas.</li>
+    <li>Durante una sesión la barra lateral se oculta (modo enfoque) para estudiar sin distracciones.</li>
+    <li>Menos de 1024 px: la barra lateral pasa a un cajón y se usan los wireframes móviles.</li>
+    <li>Se añade un tono de fondo para la barra lateral (<code>#EEF2F7</code>) que no está en la guía actual.</li>
+  </ul>
+</div>
+
+<!-- A. Inicio -->
+<section class="frame">
+  <h2>A. Inicio: estudiar con un JSON</h2>
+  <p class="refs">RF-001, RF-002, RF-005, RF-015, RF-027 (H1); guardar como banco es H2</p>
+  <div class="wrap"><div class="desk">
+    <aside class="side">
+      <div class="brand">Cuestionarios</div>
+      <div class="btn full">Estudiar ahora</div>
+      <div class="srch">Buscar banco</div>
+      <div class="seg"><span class="on">Modificados</span><span>Creados</span></div>
+      <div class="grp">Hoy</div>
+      <div class="bk"><b>Repaso Unidad 1</b><small>Arquitectura · 42 preguntas</small></div>
+      <div class="bk"><b>Buses y memoria</b><small>Arquitectura · 18 preguntas</small></div>
+      <div class="grp">Esta semana</div>
+      <div class="bk"><b>Álgebra lineal U2</b><small>Matemática · 30 preguntas</small></div>
+      <div class="bk"><b>Redes capa 3</b><small>Redes · 25 preguntas</small></div>
+      <div class="grp">Anteriores</div>
+      <div class="bk"><b>Sistemas operativos</b><small>Sistemas · 60 preguntas</small></div>
+      <div class="foot"><div class="nav">Historial</div><div class="nav">Ajustes</div></div>
+    </aside>
+    <main class="canvas">
+      <div class="crumb"><span>Inicio</span></div>
+      <h3>Estudiar con un JSON</h3>
+      <div class="two">
+        <div class="col">
+          <div class="tabs"><div class="tab on">Pegar texto</div><div class="tab">Subir archivo</div></div>
+          <div class="area grow"><pre>[
+  {
+    "enunciado": "¿Qué es un bus?",
+    "opciones": ["Líneas compartidas", "Un registro"],
+    "respuestaCorrecta": [0],
+    "justificacion": "Conecta los componentes."
+  }
+]</pre></div>
+          <span class="sub">Tamaño máximo: 10 MiB</span>
+        </div>
+        <div class="col">
+          <div class="card" style="border-color:var(--ok);border-width:2px">
+            <div class="ok-t">✓ 24 preguntas válidas</div>
+            <div class="row" style="margin-top:6px"><span class="chip">18 de una respuesta</span><span class="chip">6 de varias</span></div>
+          </div>
+          <div class="col">
+            <div class="item"><span class="n">1</span><span class="grow">¿Qué es un bus?</span><span class="chip">Una</span></div>
+            <div class="item"><span class="n">2</span><span class="grow">¿Cuáles son buses del sistema?</span><span class="chip">Varias</span></div>
+            <div class="item"><span class="n">3</span><span class="grow">Diferencia entre RISC y CISC</span><span class="chip">Una</span></div>
+          </div>
+          <div class="card col">
+            <label class="check"><span class="box on">✓</span>Orden aleatorio (máximo 50)</label>
+            <label class="check"><span class="box"></span>Mezclar las opciones</label>
+          </div>
+          <div class="row" style="margin-top:auto"><div class="btn grow">Estudiar ahora</div><div class="btn sec grow">Guardar como banco</div></div>
+        </div>
+      </div>
+    </main>
+  </div></div>
+  <p class="note"><b>Por qué dos columnas:</b> en escritorio el texto y su validación se ven a la vez, sin saltar de pantalla. Si hay errores, la columna derecha muestra la lista de errores en lugar de la vista previa. «Estudiar ahora» aparece también en la barra lateral para llegar en un clic desde cualquier vista.</p>
+</section>
+
+<!-- B. Banco -->
+<section class="frame">
+  <h2>B. Banco abierto</h2>
+  <p class="refs">RF-016, RF-019 a RF-026, RF-028, RF-029, RF-030, RF-031 (H2)</p>
+  <div class="wrap"><div class="desk">
+    <aside class="side">
+      <div class="brand">Cuestionarios</div>
+      <div class="btn sec full">Estudiar ahora</div>
+      <div class="srch">Buscar banco</div>
+      <div class="seg"><span class="on">Modificados</span><span>Creados</span></div>
+      <div class="grp">Hoy</div>
+      <div class="bk sel"><b>Repaso Unidad 1</b><small>Arquitectura · 42 preguntas</small></div>
+      <div class="bk"><b>Buses y memoria</b><small>Arquitectura · 18 preguntas</small></div>
+      <div class="grp">Esta semana</div>
+      <div class="bk"><b>Álgebra lineal U2</b><small>Matemática · 30 preguntas</small></div>
+      <div class="bk"><b>Redes capa 3</b><small>Redes · 25 preguntas</small></div>
+      <div class="foot"><div class="nav">Historial</div><div class="nav">Ajustes</div></div>
+    </aside>
+    <main class="canvas">
+      <div class="crumb"><span>Arquitectura de Computadoras / Unidad 1</span><span>Más acciones</span></div>
+      <div class="row between"><h3>Repaso Unidad 1</h3><div class="row"><div class="btn sec">Configurar sesión</div><div class="btn">Estudiar</div></div></div>
+      <div class="row"><span class="chip">42 preguntas</span><span class="chip">Modificado hoy, 10:42</span><span class="chip">Último resultado: 17,5 de 20</span></div>
+      <div class="card" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+        <label class="check"><span class="box on">✓</span>Orden aleatorio</label>
+        <label class="check"><span class="box"></span>Mezclar opciones</label>
+        <span class="sub">Dificultad</span><span class="chip on">Todas</span><span class="chip">Fácil</span><span class="chip">Media</span><span class="chip">Difícil</span>
+        <span class="sub">Tema</span><span class="chip">Buses del sistema ▾</span>
+      </div>
+      <div class="tabs"><div class="tab on">Preguntas (42)</div><div class="tab">Resultados</div></div>
+      <table class="t">
+        <tr><th style="width:36px">N.º</th><th>Enunciado</th><th>Tema</th><th>Dificultad</th><th>Tipo</th></tr>
+        <tr><td>1</td><td>¿Qué es un bus?</td><td>Buses</td><td>Fácil</td><td>Una</td></tr>
+        <tr><td>2</td><td>¿Cuáles son buses del sistema?</td><td>Buses</td><td>Media</td><td>Varias</td></tr>
+        <tr class="edit"><td colspan="5">
+          <div class="row" style="align-items:flex-start;gap:20px">
+            <div class="col grow"><span class="sub">Enunciado</span><div class="area" style="padding:6px 10px">¿Cuáles son buses del sistema?</div>
+              <span class="sub">Justificación</span><div class="area" style="padding:6px 10px">El bus de datos y el de direcciones…</div></div>
+            <div class="col grow"><span class="sub">Opciones (marca las correctas)</span>
+              <label class="check"><span class="box on">✓</span>Bus de datos</label><label class="check"><span class="box"></span>Bus de pila</label><label class="check"><span class="box on">✓</span>Bus de direcciones</label>
+              <div class="row"><div class="btn" style="min-height:36px;padding:4px 14px">Guardar cambios</div><div class="btn sec" style="min-height:36px;padding:4px 14px">Cancelar</div></div></div>
+          </div></td></tr>
+        <tr><td>3</td><td>Diferencia entre RISC y CISC</td><td>Modelos</td><td>Difícil</td><td>Una</td></tr>
+      </table>
+    </main>
+  </div></div>
+  <p class="note"><b>Edición en el sitio:</b> al elegir una fila, sus campos se abren debajo de ella; no hay pantalla aparte. «Configurar sesión» es un panel plegable que filtra por dificultad, tema y etiquetas (RF-029). «Más acciones» agrupa exportar, reemplazar y eliminar, siempre con confirmación.</p>
+</section>
+
+<!-- C. Sesión -->
+<section class="frame">
+  <h2>C. Sesión en modo enfoque</h2>
+  <p class="refs">RF-032 a RF-041, RF-043, RNF-013 (H1)</p>
+  <div class="wrap"><div class="desk one" style="grid-template-rows:auto 1fr auto">
+    <div class="topbar"><span class="btn sec" style="min-height:36px;padding:3px 14px">Salir</span><span class="sub">Repaso Unidad 1</span><span class="sub">3 de 20</span></div>
+    <div class="canvas" style="padding:22px 12%">
+      <div class="bar"><span style="width:15%"></span></div>
+      <div class="cols">
+        <div class="col">
+          <div class="card"><span class="sub">Selecciona todas las correctas</span><div style="font-size:1.25rem;font-weight:600;line-height:1.5">¿Cuáles de los siguientes son buses del sistema?</div></div>
+          <div class="opt ok"><span class="ltr">A</span><span class="t">Bus de datos</span><span class="tag">✓ Correcta</span></div>
+          <div class="opt no"><span class="ltr">B</span><span class="t">Bus de pila</span><span class="tag">✕ Incorrecta</span></div>
+          <div class="opt ok"><span class="ltr">C</span><span class="t">Bus de direcciones</span><span class="tag">✓ Correcta</span></div>
+          <div class="opt dis"><span class="ltr">D</span><span class="t">Bus de caché</span></div>
+        </div>
+        <div class="col">
+          <div class="verdict">Incorrecta. Obtuviste 0,5 de 1 punto</div>
+          <div class="just"><b>Justificación</b>El bus de datos transporta la información y el de direcciones indica la posición de memoria. El bus de pila no existe como bus del sistema.</div>
+        </div>
+      </div>
+    </div>
+    <div class="topbar" style="border-top:1px solid var(--bd);border-bottom:0"><span class="sub">Atajos: <span class="kbd">1</span> a <span class="kbd">4</span> elegir, <span class="kbd">Enter</span> confirmar o avanzar, <span class="kbd">Esc</span> salir</span><div class="btn">Siguiente</div></div>
+  </div></div>
+  <p class="note"><b>Aprovechar el ancho:</b> la pregunta y las opciones quedan a la izquierda; el veredicto y la justificación aparecen a la derecha al confirmar, sin desplazar las opciones. Antes de confirmar, la columna derecha está vacía y el botón dice «Confirmar» (deshabilitado sin selección).</p>
+</section>
+
+<!-- D. Historial -->
+<section class="frame">
+  <h2>D. Historial y rendimiento</h2>
+  <p class="refs">RF-044, RF-047, RF-048, RF-049 (historial es H1; rendimiento y evolución son H2)</p>
+  <div class="wrap"><div class="desk">
+    <aside class="side">
+      <div class="brand">Cuestionarios</div>
+      <div class="btn sec full">Estudiar ahora</div>
+      <div class="srch">Buscar banco</div>
+      <div class="seg"><span class="on">Modificados</span><span>Creados</span></div>
+      <div class="grp">Hoy</div>
+      <div class="bk"><b>Repaso Unidad 1</b><small>Arquitectura · 42 preguntas</small></div>
+      <div class="bk"><b>Buses y memoria</b><small>Arquitectura · 18 preguntas</small></div>
+      <div class="grp">Esta semana</div>
+      <div class="bk"><b>Álgebra lineal U2</b><small>Matemática · 30 preguntas</small></div>
+      <div class="foot"><div class="nav sel">Historial</div><div class="nav">Ajustes</div></div>
+    </aside>
+    <main class="canvas">
+      <div class="crumb"><span>Historial</span></div>
+      <div class="row between"><h3>Rendimiento</h3><div class="row"><span class="chip">Todas las materias ▾</span><span class="chip">Últimos 30 días ▾</span></div></div>
+      <div class="two" style="flex:none">
+        <div class="card col"><span class="sub">Puntaje por sesión</span>
+          <div class="vbars"><div style="height:45%"></div><div style="height:58%"></div><div style="height:52%"></div><div style="height:70%"></div><div style="height:66%"></div><div style="height:80%"></div><div style="height:84%"></div><div style="height:88%"></div></div></div>
+        <div class="card col"><span class="sub">Por tema (solo bancos guardados)</span>
+          <div class="hrow"><span>Buses</span><div class="bar"><span style="width:90%"></span></div><b>90 %</b></div>
+          <div class="hrow"><span>Memoria</span><div class="bar"><span style="width:72%"></span></div><b>72 %</b></div>
+          <div class="hrow"><span>Pipeline</span><div class="bar"><span style="width:55%"></span></div><b>55 %</b></div>
+          <div class="hrow"><span>Modelos</span><div class="bar"><span style="width:40%"></span></div><b>40 %</b></div></div>
+      </div>
+      <table class="t">
+        <tr><th>Sesión</th><th>Modo</th><th>Puntaje</th><th>Fecha</th></tr>
+        <tr><td>Repaso Unidad 1</td><td>Banco</td><td>17,5 de 20</td><td>2 dic</td></tr>
+        <tr><td>Instantáneo</td><td>Instantáneo</td><td>8 de 10</td><td>30 nov</td></tr>
+        <tr><td>Buses y memoria</td><td>Banco</td><td>11 de 15</td><td>28 nov</td></tr>
+      </table>
+    </main>
+  </div></div>
+  <p class="note"><b>Instantáneo frente a banco:</b> las sesiones instantáneas cuentan en «Puntaje por sesión» pero no en «Por tema», porque no guardan tema ni preguntas. La tabla indica el modo para que se entienda por qué.</p>
+</section>
+</div>
+</body>
+</html>

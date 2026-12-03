@@ -38,8 +38,35 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        canvas: "#F8FAFC",
+        surface: "#FFFFFF",
+        line: {
+          DEFAULT: "#CBD5E1",
+          strong: "#64748B",
+          soft: "#E2E8F0",
+        },
+        ink: {
+          DEFAULT: "#0F172A",
+          muted: "#475569",
+        },
+        action: {
+          DEFAULT: "#1D4ED8",
+          hover: "#1E40AF",
+          soft: "#EFF6FF",
+        },
+        success: {
+          DEFAULT: "#15803D",
+          soft: "#DCFCE7",
+          ink: "#14532D",
+        },
+        danger: {
+          DEFAULT: "#B91C1C",
+          soft: "#FEE2E2",
+          ink: "#7F1D1D",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
+          tone: "#EEF2F7",
           foreground: "hsl(var(--sidebar-foreground))",
           primary: "hsl(var(--sidebar-primary))",
           "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
@@ -48,6 +75,16 @@ module.exports = {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+      },
+      fontFamily: {
+        sans: [
+          "Inter",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "Roboto",
+          "sans-serif",
+        ],
       },
       borderRadius: {
         xl: "calc(var(--radius) + 4px)",

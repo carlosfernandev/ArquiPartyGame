@@ -79,6 +79,7 @@ Esquema de almacenamiento local en el navegador mediante IndexedDB (`RNF-002`, `
 | `nombre` | `string` | Nombre del banco (`RF-019`) |
 | `nombreNormalizado` | `string` | Para unicidad dentro de la materia |
 | `totalPreguntas` | `number` | Contador desnormalizado para listado rápido (`RF-024`) |
+| `creadoEn` | `string` (opcional) | Fecha ISO-8601 de creación; si falta (bancos previos), se usa `actualizadoEn` |
 | `actualizadoEn` | `string` | Fecha ISO-8601 |
 
 ### 3.5 Store `preguntas` (H2)

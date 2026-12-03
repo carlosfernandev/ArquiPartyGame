@@ -5,7 +5,7 @@ const getApiKey = (): string => {
   return (
     (import.meta.env.VITE_GEMINI_API_KEY as string) ||
     localStorage.getItem("GEMINI_API_KEY") ||
-    "AIzaSyDc5xI4QpDjwiqqtHIP7tfBAfWC4YjvrSk"
+    ""
   );
 };
 
@@ -50,7 +50,7 @@ export async function evaluateFreeAnswerWithGemini(
       
       Analiza si la respuesta del alumno demuestra que comprende el concepto clave de la pregunta y si es semánticamente equivalente o correcta en relación a la respuesta de referencia.
       - Sé razonable y flexible: Tolera faltas de ortografía menores y el uso de sinónimos técnicos o diferentes maneras de estructurar la idea.
-      - Si la respuesta del usuario es incompleta pero correcta en lo que dice, dale una calificación parcial y explícale qué le faltó en el feedback.
+      - Si la respuesta del usuario es incompleta pero correcta en lo que dice, asigna una calificación parcial y explícale qué le faltó en el feedback.
       - Si no tiene relación o es completamente incorrecta, califica acorde (score bajo, isValid = false).
       
       Responde estrictamente en formato JSON plano sin bloques de código Markdown (\`\`\`json) alrededor ni textos adicionales, usando la siguiente estructura exacta:
